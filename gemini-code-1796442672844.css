@@ -1,0 +1,21 @@
+:root { --primary: #0F52BA; --bg: #f4f7f6; --text: #333; }
+* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; }
+.container { background: white; max-width: 600px; width: 100%; border-radius: 12px; padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+.hidden { display: none !important; }
+h2, h3 { color: var(--primary); }
+.header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+input, select, textarea { width: 100%; padding: 12px; margin: 8px 0; border: 1px solid #ccc; border-radius: 8px; }
+button { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+button:hover { background: #0c4398; }
+.btn-sm { width: auto; padding: 8px 15px; }
+.tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+.tabs button { background: #e0e0e0; color: #333; }
+.tabs button.active { background: var(--primary); color: white; }
+.alert { background: #e8f5e9; color: #2e7d32; padding: 10px; border-radius: 6px; font-size: 14px; margin-bottom: 15px; border-left: 4px solid #2e7d32; }
+.card-stats { display: flex; justify-content: space-around; background: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+ul { list-style: none; padding: 0; }
+li { border: 1px solid #eee; padding: 15px; border-radius: 8px; margin-bottom: 10px; background: #fafafa; }
+.bar-wrap { background: #eee; height: 10px; border-radius: 5px; margin-top: 5px; overflow: hidden; }
+.bar-fill { background: #4caf50; height: 100%; }
+#loader { position: fixed; top: 10px; right: 10px; background: rgba(0,0,0,0.8); color: white; padding: 10px 20px; border-radius: 20px; z-index: 1000; }

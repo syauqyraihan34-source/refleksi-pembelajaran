@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Refleksi SMA IT Al Ishlah</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loader" class="hidden">Memproses...</div>
+
+    <!-- Halaman Login -->
+    <div id="login-view" class="container">
+        <h2>Portal Al Ishlah</h2>
+        <select id="login-role">
+            <option value="Siswa">Siswa</option>
+            <option value="Guru">Guru</option>
+        </select>
+        <input type="text" id="login-id" placeholder="NIS / ID Guru">
+        <input type="password" id="login-pass" placeholder="PIN / Password">
+        <button onclick="doLogin()">Masuk</button>
+    </div>
+
+    <!-- Dashboard Siswa -->
+    <div id="siswa-view" class="container hidden">
+        <div class="header">
+            <h2>Halo, <span id="s-nama"></span></h2>
+            <button onclick="logout()" class="btn-sm">Keluar</button>
+        </div>
+        
+        <div class="tabs">
+            <button onclick="showTab('s-refleksi')" class="active">Isi Refleksi</button>
+            <button onclick="showTab('s-riwayat')">Riwayat</button>
+            <button onclick="showTab('s-kritik')">Kotak Kritik</button>
+        </div>
+
+        <div id="s-refleksi" class="tab-content active">
+            <select id="r-mapel"><option>Pilih Mata Pelajaran...</option></select>
+            <label>Tingkat Pemahaman (1-5)</label>
+            <input type="range" id="r-paham" min="1" max="5" value="3">
+            <label>Suasana Belajar (1-5)</label>
+            <input type="range" id="r-suasana" min="1" max="5" value="3">
+            <textarea id="r-hal" placeholder="Apa yang dipelajari hari ini?"></textarea>
+            <textarea id="r-kendala" placeholder="Kendala yang dialami..."></textarea>
+            <textarea id="r-saran" placeholder="Saran untuk pertemuan selanjutnya..."></textarea>
+            <button onclick="submitRefleksi()">Kirim Refleksi</button>
+        </div>
+
+        <div id="s-riwayat" class="tab-content hidden">
+            <div class="card-stats">
+                <div>Total Refleksi: <b id="stat-total">0</b></div>
+                <div>Rata-rata Pemahaman: <b id="stat-rata">0</b>/5</div>
+            </div>
+            <ul id="list-riwayat"></ul>
+        </div>
+
+        <div id="s-kritik" class="tab-content hidden">
+            <div class="alert">🔒 Identitas Anda 100% anonim dan dijamin aman.</div>
+            <select id="k-guru"><option>Pilih Guru...</option></select>
+            <select id="k-mapel"><option>Pilih Mata Pelajaran...</option></select>
+            <select id="k-kategori">
+                <option value="Cara Mengajar">Cara Mengajar</option>
+                <option value="Materi">Materi</option>
+                <option value="Suasana Kelas">Suasana Kelas</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+            <textarea id="k-isi" placeholder="Tulis kritik/saran membangun Anda..."></textarea>
+            <button onclick="submitKritik()">Kirim (Anonim)</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Guru -->
+    <div id="guru-view" class="container hidden">
+        <div class="header">
+            <h2>Dashboard Guru: <span id="g-nama"></span></h2>
+            <button onclick="logout()" class="btn-sm">Keluar</button>
+        </div>
+        
+        <h3>Statistik Mapel Anda</h3>
+        <div id="g-stats"></div>
+        
+        <h3>Masukan & Kritik (Anonim)</h3>
+        <ul id="g-kritik"></ul>
+        
+        <h3>Refleksi Kelas Terbaru</h3>
+        <ul id="g-refleksi"></ul>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
